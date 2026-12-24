@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://mjtgbouiqykadwluewwu.supabase.co; font-src https://mjtgbouiqykadwluewwu.supabase.co; img-src https://mjtgbouiqykadwluewwu.supabase.co data:; media-src https://mjtgbouiqykadwluewwu.supabase.co"><title>Private page</title><link rel="icon" href="data:,">
+<style>
+main[hidden]{display:none}#wait{max-width:32em;margin:22vh auto;padding:0 24px;text-align:center}*{box-sizing:border-box}body{margin:0;background:#fbfbfb;color:#1f2522;font:17px/1.55 DM,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1000px;margin:auto;padding:0 24px 72px}.stage{position:relative}.gate{position:absolute;inset:0;border-radius:14px;background:rgba(5,8,13,.8);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px}.gate p{max-width:33em;margin:0}.gate b{display:block;font-size:21px;margin-bottom:6px}.gate div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.gate button{font:inherit;font-weight:600;padding:12px 22px;border-radius:12px;border:1px solid #fff;background:#fff;color:#1f2522;cursor:pointer}.gate[hidden]{display:none}
+header{display:flex;align-items:center;gap:10px;padding:26px 0 0;font-weight:600}header img{width:26px}
+h1{font:400 clamp(34px,5.4vw,56px)/1.1 Quadrant,Georgia,serif;margin:44px 0 26px;max-width:16em;text-wrap:balance}
+h2{font:400 30px/1.2 Quadrant,Georgia,serif;margin:60px 0 14px}
+video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#05080d;display:block}
+.ch{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}.ch button{font:inherit;font-size:15px;line-height:1.35;text-align:left;display:flex;flex-direction:column;justify-content:flex-start;background:#fff;border:1px solid #dfe3e8;border-radius:12px;padding:12px 14px;color:inherit;cursor:pointer}
+.ch button:hover{border-color:#2f6fe0}.ch b{display:block;color:#2f6fe0;font-size:14px;font-weight:600}.small{color:#5d646a;font-size:14.5px;margin:12px 0 0}
+form{display:flex;gap:10px}textarea{flex:1;font:inherit;padding:13px 15px;border:1px solid #c9cfd6;border-radius:12px;resize:vertical;min-height:54px;background:#fff;color:inherit}
+form button{font:inherit;font-weight:600;background:#1f2522;color:#fff;border:0;border-radius:12px;padding:0 26px;min-height:54px;cursor:pointer}form button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #8fb3f3;outline-offset:2px}.qa{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:16px 18px;margin-top:14px;white-space:pre-wrap}.qa b{display:block;margin-bottom:4px}
+.mail{margin-top:12px}.mail input{flex:1;min-width:0;font:inherit;padding:10px 14px;border:1px solid #c9cfd6;border-radius:12px}a{color:#2f6fe0}.sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sug button{font:inherit;font-size:15px;border:1px solid #dfe3e8;background:#fff;border-radius:99px;padding:8px 15px;color:inherit;cursor:pointer}
+@media(max-width:700px){.ch{grid-template-columns:1fr 1fr}form{flex-direction:column}.gate{position:static;background:#05080d;margin-bottom:10px}.stage:has(.gate:not([hidden])) video{display:none}h1{margin-top:30px}}
+</style></head><body>
+<p id="wait">Opening…</p><main id="main" hidden><header><img id="logo" alt=""><span id="for"></span></header>
+<h1 id="head"></h1>
+<div class="stage"><video id="film" controls playsinline preload="metadata"></video><div class="gate" id="gate"><p><b>This page was made for you.</b> George can see that the link was opened, and when. May he also see how much of the film was played and on what type of device? It helps prepare your next talk. No cookies. Deleted after 90 days.</p><div><button id="yes">Play and share that</button><button id="no">Play without sharing</button></div></div></div>
+<div class="ch" id="ch"></div>
+<p class="small" id="about"></p>
+<h2>Ask anything</h2>
+<form id="f"><textarea id="q" rows="1" maxlength="500" aria-label="Your question" placeholder="In Greek or English"></textarea><button>Ask</button></form>
+<div class="sug" id="sug"></div><div id="out" aria-live="polite"></div>
+<p class="small">The suggested questions have written answers. Any other question is saved for 90 days and goes to <span id="who"></span>, <a id="mail"></a>. Please don’t type customer data.</p>
+</main><script>
+const API='https://mjtgbouiqykadwluewwu.supabase.co/functions/v1/v/',k=location.hash.slice(1),v=(crypto.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)),$=i=>document.getElementById(i);
+const post=(p,d)=>fetch(API+p,{method:'POST',body:JSON.stringify({k,v,...d}),keepalive:true});
+let share=false;
+const film=$('film');let D;
+const start=async()=>{let r;try{r=await post('page',{})}catch{}if(!r?.ok){$('wait').textContent=r?.status===404?'This link is not complete. Please open the full link from the message you got.':'The page could not be loaded. Please try again in a minute.';return}
+D=await r.json();for(const[n,u]of[['DM',D.dm],['Quadrant',D.quadrant]])if(u)new FontFace(n,`url(${u})`,n==='DM'?{weight:'100 1000'}:{}).load().then(f=>document.fonts.add(f)).catch(()=>{});
+document.title='Energy, for '+D.company;$('for').textContent=document.title;$('logo').src=D.logo;$('head').textContent=D.headline;$('about').textContent=D.about;$('who').textContent=D.who;$('mail').textContent=D.mail;$('mail').href='mailto:'+D.mail;film.poster=D.poster;film.src=D.film;fill();$('wait').remove();$('main').hidden=false};
+addEventListener('hashchange',()=>location.reload());
+let seen=new Set,sent=new Set;film.addEventListener('timeupdate',()=>{if(!film.paused&&!film.seeking)seen.add(Math.floor(film.currentTime))});
+const go=(yes,t=0)=>{if(!$('gate').hidden){$('gate').hidden=true;share=yes;if(yes)post('e',{e:'open'}).catch(()=>{})}film.currentTime=t;film.play().catch(()=>{})};$('yes').onclick=()=>go(true);$('no').onclick=()=>go(false);
+const flush=()=>{if(!share)return;const s=[...seen].filter(x=>!sent.has(x));if(s.length){s.forEach(x=>sent.add(x));post('e',{e:'watch',s}).catch(()=>s.forEach(x=>sent.delete(x)))}};
+setInterval(flush,10000);film.addEventListener('pause',flush);addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>document.hidden&&flush());
+const fill=()=>{for(const[t,n]of D.chapters){const l=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');const b=document.createElement('button');const i=document.createElement('b');i.textContent=l;b.append(i,n);b.onclick=()=>{if($('gate').hidden){film.currentTime=t;film.play().catch(()=>{})}else{$('yes').onclick=()=>go(true,t);$('no').onclick=()=>go(false,t)}document.querySelector('.stage').scrollIntoView({behavior:'smooth',block:'center'})};$('ch').append(b)}
+for(const s of D.suggest){const b=document.createElement('button');b.textContent=s;b.onclick=()=>{$('q').value=s;$('f').requestSubmit()};$('sug').append(b)}};
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('f').requestSubmit()}});
+let mailed=false;function askMail(d){d.querySelectorAll('form').forEach(x=>x.remove());const f=document.createElement('form'),i=document.createElement('input'),b=document.createElement('button');f.className='mail';i.type='email';i.required=true;i.placeholder='Your email, so George can reply';i.setAttribute('aria-label','Your email');b.textContent='Send';f.append(i,b);d.append(f);f.onsubmit=async e=>{e.preventDefault();b.disabled=true;try{const r=await post('e',{e:'mail',mail:i.value.trim()});if(!r.ok)throw 0;mailed=true;f.replaceWith('Thank you. George will write to you.')}catch{b.disabled=false}}}
+$('f').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim(),btn=$('f').querySelector('button');if(!q||btn.disabled)return;btn.disabled=true;
+const d=document.createElement('div'),b=document.createElement('b'),a=document.createElement('span');d.className='qa';b.textContent=q;a.textContent='…';d.append(b,a);$('out').prepend(d);$('q').value='';
+try{const r=await post('ask',{q});if(!r.ok)throw 0;const j=await r.json();a.textContent=j.answer;if(j.george&&!mailed)askMail(d)}catch{a.textContent='That did not go through. Please try again.';$('q').value=q}btn.disabled=false};
+start();
+</script></body></html>
